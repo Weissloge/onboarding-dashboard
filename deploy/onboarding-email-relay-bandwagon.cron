@@ -1,0 +1,7 @@
+# 模板：/etc/cron.d/onboarding-email-relay（bandwagon）
+# Gmail 中继日级补漏（主路径：IDLE / Pub/Sub 事件）
+SHELL=/bin/bash
+CRON_TZ=Asia/Shanghai
+0 4 * * * root cd /opt/onboarding-email-relay && set -a && . ./.env && set +a && /usr/bin/python3 scripts/email_relay_agent.py >> /var/log/onboarding-email-relay.log 2>&1
+# Gmail Pub/Sub watch 续期（约 7 天过期）
+0 3 * * * root cd /opt/onboarding-email-relay && set -a && . ./.env && set +a && /usr/bin/python3 -c "import gmail_push; gmail_push.is_configured() and gmail_push.register_watch()" >> /var/log/onboarding-email-relay.log 2>&1

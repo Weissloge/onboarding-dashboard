@@ -1,0 +1,17 @@
+---
+description: 本仓库文档维护：归位写入，禁止在 README 堆叠重复内容
+globs: "**/*.md"
+alwaysApply: false
+---
+
+# 文档维护
+
+改 `README.md` 或 `docs/*.md` 时：
+
+1. **归位，不堆叠** — 新内容写入**已有章节的正确位置**，不要为单条规范新增 README 顶层节、SOP「第 0 步」或平行重复段落。
+2. **README 只做入口** — 索引 + 一两句摘要 + 链接；8 步 SOP 与分支/Git 细则在 `docs/DEVELOPMENT.md` §二 ①。
+3. **分工表** — 功能 → FEATURES；字段/概念 → DOMAIN_MODEL；模块行为 → 对应 `docs/*.md`；故障 → TROUBLESHOOTING；人工运维 → USER_ACTIONS；发版验收 → ACCEPTANCE。
+4. **扩写前** — 先搜是否已有章节可并入；能改一句/加子节就不要新开 §。
+5. **README 步骤表** — 保持 8 步（①–⑧），与 DEVELOPMENT §三一致；子规范（如 Git 分支）写在步骤 ① 说明里链到 DEVELOPMENT，不单独占一行步骤。
+
+示例：多人 Git 协作 → DEVELOPMENT **§二 ① 读规范** 下的「多人协作与 Git 分支」，不是 README 单独一步。

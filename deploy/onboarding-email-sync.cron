@@ -1,0 +1,8 @@
+# 模板：复制到 /etc/cron.d/onboarding-email-sync
+#  chmod 644 /etc/cron.d/onboarding-email-sync
+#
+# 邮件：IMAP IDLE 常驻（事件驱动单封拉取）
+# 日级补漏 reconcile（非主路径）
+SHELL=/bin/bash
+CRON_TZ=Asia/Shanghai
+0 4 * * * root cd /opt/onboarding-dashboard && set -a && . ./.env && set +a && DB_PATH=/opt/onboarding-dashboard/data.db /usr/bin/python3 scripts/email_sync.py >> /var/log/onboarding-email-sync.log 2>&1

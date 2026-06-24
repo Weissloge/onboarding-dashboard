@@ -1,0 +1,18 @@
+# 模板：复制到 /etc/systemd/system/onboarding-email-idle.service
+#  systemctl daemon-reload && systemctl enable --now onboarding-email-idle
+[Unit]
+Description=Onboarding Dashboard Email IMAP IDLE watcher
+After=network.target onboarding-api.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/onboarding-dashboard
+EnvironmentFile=/opt/onboarding-dashboard/.env
+Environment=DB_PATH=/opt/onboarding-dashboard/data.db
+ExecStart=/usr/bin/python3 /opt/onboarding-dashboard/scripts/email_idle_worker.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

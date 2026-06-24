@@ -1,0 +1,3 @@
+# Knowledge base local vector search (install on server):
+#   pip install -r requirements-kb.txt
+sentence-transformers>=2.7.0

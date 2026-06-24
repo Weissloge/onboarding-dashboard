@@ -1,0 +1,15 @@
+# 模板：复制到 /etc/cron.d/onboarding-feishu-sync
+#  chmod 644 /etc/cron.d/onboarding-feishu-sync
+#
+# 任务：仍每 5 分钟（轻量）
+*/5 * * * * root cd /opt/onboarding-dashboard && set -a && . ./.env && set +a && /usr/bin/python3 scripts/feishu_task_sync.py >> /var/log/onboarding-feishu-sync.log 2>&1
+#
+# 日历：每 2 小时补漏（日常靠 calendar.calendar.event.changed_v4 Webhook）
+0 */2 * * * root cd /opt/onboarding-dashboard && set -a && . ./.env && set +a && /usr/bin/python3 scripts/feishu_calendar_sync.py --reconcile >> /var/log/onboarding-feishu-sync.log 2>&1
+#
+# IM 消息：每 2 小时全量补漏（日常靠 Webhook im.message.receive_v1）
+0 */2 * * * root cd /opt/onboarding-dashboard && set -a && . ./.env && set +a && /usr/bin/python3 scripts/feishu_im_sync.py --reconcile >> /var/log/onboarding-feishu-sync.log 2>&1
+#
+# 飞书云文档 / 知识库 → 知识库索引：每 2 小时增量，每天 04:00 全量
+0 */2 * * * root cd /opt/onboarding-dashboard && set -a && . ./.env && set +a && /usr/bin/python3 scripts/feishu_doc_sync.py >> /var/log/onboarding-feishu-sync.log 2>&1
+0 4 * * * root cd /opt/onboarding-dashboard && set -a && . ./.env && set +a && /usr/bin/python3 scripts/feishu_doc_sync.py --reconcile >> /var/log/onboarding-feishu-sync.log 2>&1

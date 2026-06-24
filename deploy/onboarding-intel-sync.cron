@@ -1,0 +1,13 @@
+# Intel sync — 3× daily Hermes Agent curation (not raw script insert)
+# Install: cp deploy/onboarding-intel-sync.cron /etc/cron.d/onboarding-intel-sync
+# Schedule (server local time, CST): 09:30 · 15:00 · 19:00
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+DB_PATH=/opt/onboarding-dashboard/data.db
+INTEL_SYNC_MODE=agent
+
+30 9 * * * root cd /opt/onboarding-dashboard && set -a && . ./.env 2>/dev/null; set +a && DB_PATH=/opt/onboarding-dashboard/data.db INTEL_SYNC_MODE=agent INTEL_PYTHON_DETECT=0 INTEL_AGENT_SEARCH=0 HERMES_AUTO_APPROVE=1 INTEL_HERMES_TIMEOUT=900 /usr/bin/python3 scripts/intel_agent_sync.py >> /var/log/onboarding-intel-sync.log 2>&1
+
+0 15 * * * root cd /opt/onboarding-dashboard && set -a && . ./.env 2>/dev/null; set +a && DB_PATH=/opt/onboarding-dashboard/data.db INTEL_SYNC_MODE=agent INTEL_PYTHON_DETECT=0 INTEL_AGENT_SEARCH=0 HERMES_AUTO_APPROVE=1 INTEL_HERMES_TIMEOUT=900 /usr/bin/python3 scripts/intel_agent_sync.py >> /var/log/onboarding-intel-sync.log 2>&1
+
+0 19 * * * root cd /opt/onboarding-dashboard && set -a && . ./.env 2>/dev/null; set +a && DB_PATH=/opt/onboarding-dashboard/data.db INTEL_SYNC_MODE=agent INTEL_PYTHON_DETECT=0 INTEL_AGENT_SEARCH=0 HERMES_AUTO_APPROVE=1 INTEL_HERMES_TIMEOUT=900 /usr/bin/python3 scripts/intel_agent_sync.py >> /var/log/onboarding-intel-sync.log 2>&1

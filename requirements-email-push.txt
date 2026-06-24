@@ -1,0 +1,5 @@
+# Optional Gmail Pub/Sub (bandwagon):
+#   pip install -r requirements-email-push.txt
+google-api-python-client>=2.120.0
+google-auth>=2.28.0
+google-cloud-pubsub>=2.21.0

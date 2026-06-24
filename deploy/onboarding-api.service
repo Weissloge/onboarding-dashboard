@@ -1,0 +1,18 @@
+# 模板：复制到 /etc/systemd/system/onboarding-api.service
+# 修改后：systemctl daemon-reload && systemctl restart onboarding-api
+[Unit]
+Description=Onboarding Dashboard API
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/onboarding-dashboard
+EnvironmentFile=/opt/onboarding-dashboard/.env
+Environment=DB_PATH=/opt/onboarding-dashboard/data.db
+ExecStart=/usr/bin/python3 /opt/onboarding-dashboard/server.py
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
